@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>login form</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <form id="myForm">
+      <div class="form_group">
+        <label>نام و نام خانوادگی:</label>
+        <input type="text" name="fullname" required />
+      </div>
+
+      <div class="form_group">
+        <label>کدملی:</label>
+        <input type="text" name="nationalId" required />
+      </div>
+
+      <div class="form_group">
+        <label>گروه:</label>
+        <select name="groupType">
+          <option value="Electric">برق</option>
+          <option value="Mechanic">مکانیک</option>
+          <option value="Public">عمومی</option>
+        </select>
+      </div>
+
+      <div class="form_group">
+        <label>لیست دروس:</label>
+        <select name="courses">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+
+      <div class="form_group">
+        <label>روز پیشنهادی:</label>
+        <select name="daySelect">
+          <option value="Saturday">شنبه</option>
+          <option value="Sunday">یکشنبه</option>
+          <option value="Monday">دوشنبه</option>
+        </select>
+      </div>
+
+      <div class="form_group">
+        <label>ساعت پیشنهادی:</label>
+        <textarea name="suggestedTime" style="resize: none"></textarea>
+      </div>
+
+      <button type="submit">ارسال</button>
+    </form>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+      const SUPABASE_URL = "https://cawtmyakcrgwnwmhpxem.supabase.co";
+      const SUPABASE_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNhd3RteWFrY3Jnd253bWhweGVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMyNTgyMzUsImV4cCI6MjA3ODgzNDIzNX0.6jzChc0ZoA5QGMJ4oL6W6ApB0g0sJpC1WRbyhCStZEo";
+
+      const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      const form = document.getElementById("myForm");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const data = {
+          fullname: form.fullname.value,
+          nationalId: form.nationalId.value,
+          groupType: form.groupType.value,
+          courses: form.courses.value,
+          daySelect: form.daySelect.value,
+          suggestedTime: form.suggestedTime.value,
+        };
+
+        const { error } = await supabaseClient.from("formdata").insert([data]);
+
+        if (error) {
+          alert("خطا در ذخیره اطلاعات: " + error.message);
+        } else {
+          alert("با موفقیت ثبت شد!");
+          form.reset();
+        }
+      });
+    </script>
+  </body>
+</html>

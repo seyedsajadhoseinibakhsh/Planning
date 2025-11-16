@@ -1,0 +1,48 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body,
+form {
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+body {
+  direction: rtl;
+  height: 100vh;
+}
+form {
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+.form_group {
+  display: inherit;
+  flex-direction: row;
+}
+input,
+button,
+textarea,
+select,
+option {
+  outline: none;
+  padding: 0.2rem;
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  -o-border-radius: 3px;
+}
+label {
+  margin-left: 1rem;
+}
+input {
+  border: 1px solid;
+}
+button {
+  border: none;
+  padding: 0.4rem 1rem;
+}
